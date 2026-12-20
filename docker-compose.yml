@@ -57,7 +57,8 @@ services:
       - ./deploy/nginx/templates:/etc/nginx/templates:ro
       - ./deploy/nginx/snippets:/etc/nginx/snippets:ro
       - uploads:/var/www/uploads:ro
-      - /etc/letsencrypt:/etc/letsencrypt:ro
+      # На VPS — сертифікати Let's Encrypt; на локальній машині CERTS_DIR=./deploy/certs (самопідписані).
+      - ${CERTS_DIR:-/etc/letsencrypt}:/etc/letsencrypt:ro
     depends_on:
       app:
         condition: service_healthy

@@ -65,6 +65,9 @@ jobs:
   deploy:
     name: Deploy to server over SSH
     needs: image
+    # Крок виконується, лише якщо в репозиторії задано змінну SSH_DEPLOY=true
+    # (Settings → Secrets and variables → Actions → Variables). Без сервера його пропущено.
+    if: ${{ vars.SSH_DEPLOY == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - name: Run deploy script on the server

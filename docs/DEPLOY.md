@@ -63,3 +63,17 @@ Pipeline `Release` виконає тести, збере образ, перев�
 docker compose -f docker-compose.yml exec -T db pg_dump -U $POSTGRES_USER $POSTGRES_DB > backup-$(date +%F).sql
 docker run --rm -v news-module_uploads:/data -v $PWD:/backup alpine tar czf /backup/uploads-$(date +%F).tgz -C /data .
 ```
+
+## Розгортання на локальній машині (Mac / віртуальна машина) замість VPS
+
+Той самий процес, що й на VPS, але без публічного домену й Let's Encrypt. Підходить для демонстрації та перевірки.
+
+1. Зупиніть режим розробки: `docker compose down` (звільняє порти й контейнери).
+2. У `.env` задайте `DOMAIN=localhost`, `CERTS_DIR=./deploy/certs`, `DOCKERHUB_REPO=s5orryyy/news-module`.
+3. Створіть самопідписаний сертифікат: `./deploy/make-self-signed.sh localhost`.
+4. Створіть тег і дочекайтесь публікації образу в Docker Hub (workflow `Release`): `git tag v1.0.0 && git push origin v1.0.0`.
+5. Розгорніть версію: `./deploy/deploy.sh v1.0.0`. Скрипт перемкне файли на тег, завантажить образ, перевірить `/health` і за помилки сам відкотиться.
+6. Відкрийте `https://localhost` (браузер попередить про самопідписаний сертифікат, це очікувано), Grafana: `https://localhost/grafana/`.
+7. Відкат: `./deploy/rollback.sh`.
+
+Автоматичний деплой через SSH з GitHub Actions на домашній машині неможливий (немає публічної адреси), тому крок `deploy` у `release.yml` виконується лише за змінної репозиторію `SSH_DEPLOY=true`.

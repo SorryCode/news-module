@@ -16,3 +16,4 @@ tests/jmeter/report/
 .vs/
 *.user
 .DS_Store
+deploy/certs/

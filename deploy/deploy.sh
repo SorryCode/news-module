@@ -64,11 +64,17 @@ main() {
 }
 
 set_env_value() { # $1 = ключ, $2 = значення
+  # Без sed -i: його синтаксис відрізняється на Linux і macOS.
+  local tmp
+  tmp="$(mktemp)"
   if grep -q "^$1=" .env; then
-    sed -i "s|^$1=.*|$1=$2|" .env
+    awk -v k="$1" -v v="$2" 'BEGIN{FS=OFS="="} $1==k {print k "=" v; next} {print}' .env > "$tmp"
   else
-    echo "$1=$2" >> .env
+    cat .env > "$tmp"
+    echo "$1=$2" >> "$tmp"
   fi
+  cat "$tmp" > .env
+  rm -f "$tmp"
 }
 
 apply_version() { # $1 = тег, $2 = команда compose
@@ -88,7 +94,7 @@ wait_for_health() {
   echo "==> Очікування /health (до 120 с)…"
   local i
   for i in $(seq 1 40); do
-    if curl -fsS --max-time 5 --resolve "${domain}:443:127.0.0.1" "https://${domain}/health" > /dev/null 2>&1; then
+    if curl -fsSk --max-time 5 --resolve "${domain}:443:127.0.0.1" "https://${domain}/health" > /dev/null 2>&1; then
       echo "    /health відповів 200 (спроба $i)."
       return 0
     fi
