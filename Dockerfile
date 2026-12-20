@@ -24,6 +24,12 @@ ENV ASPNETCORE_URLS=http://+:8080 \
     DOTNET_EnableDiagnostics=0 \
     DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=false
 
+# Оновлюємо системні пакети до виправлених версій (патчі безпеки Debian), інакше Trivy
+# зупинить збірку через вразливості базового образу.
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
+
 # Каталоги для даних (монтуються як Docker volumes). Власник — непривілейований користувач app.
 RUN mkdir -p /app/uploads /app/keys && chown -R app:app /app/uploads /app/keys
 
