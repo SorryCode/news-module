@@ -1,7 +1,8 @@
 # syntax=docker/dockerfile:1
 
 # ---------- Етап 1: збирання ----------
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+# Компіляція завжди виконується на архітектурі збирача (швидко), результат — переносимий .dll.
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /src
 
 # Спочатку лише файли проєктів — щоб шар restore кешувався, поки не змінилися залежності.

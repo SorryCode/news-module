@@ -8,7 +8,7 @@ name: news-module
 
 services:
   app:
-    image: ${DOCKERHUB_REPO:-s5orryyy/news-module}:${IMAGE_TAG:-latest}
+    image: ${DOCKERHUB_REPO:-sorrycode/news-module}:${IMAGE_TAG:-latest}
     restart: unless-stopped
     environment:
       ConnectionStrings__Default: Host=db;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}

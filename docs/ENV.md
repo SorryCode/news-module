@@ -7,7 +7,7 @@
 | Змінна | Призначення | Приклад |
 |---|---|---|
 | `DOMAIN` | Домен для Nginx та сертифіката Let's Encrypt | `news.example.com` |
-| `DOCKERHUB_REPO` | Образ застосунку | `s5orryyy/news-module` |
+| `DOCKERHUB_REPO` | Образ застосунку | `sorrycode/news-module` |
 | `IMAGE_TAG` | Тег версії (на сервері виставляє `deploy.sh`) | `v1.0.0` |
 | `APP_TIMEZONE` | Часовий пояс відображення дат | `Europe/Kyiv` |
 | `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | База даних (у паролі не використовуйте `;` і `=`) | — |
@@ -32,7 +32,7 @@
 
 | Секрет | Призначення |
 |---|---|
-| `DOCKERHUB_USERNAME` | `s5orryyy` |
+| `DOCKERHUB_USERNAME` | `sorrycode` |
 | `DOCKERHUB_TOKEN` | Access Token з Docker Hub (Account Settings → Security) |
 | `SSH_HOST` | IP або домен сервера |
 | `SSH_USER` | Користувач на сервері (у групі `docker`) |
