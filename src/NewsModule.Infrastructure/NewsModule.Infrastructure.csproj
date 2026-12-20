@@ -18,7 +18,7 @@
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.*" />
     <PackageReference Include="SkiaSharp" Version="3.*" />
     <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="3.*" />
-    <PackageReference Include="HtmlSanitizer" Version="9.0.*" />
+    <PackageReference Include="HtmlSanitizer" Version="11.0.*" />
   </ItemGroup>
 
 </Project>
