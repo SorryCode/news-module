@@ -10,3 +10,9 @@ uploads/
 keys/
 *.jtl
 tests/jmeter/report/
+
+# IDE
+.idea/
+.vs/
+*.user
+.DS_Store
