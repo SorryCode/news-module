@@ -1,0 +1,64 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{ECFF6457-EA86-4CAF-AAB7-3AEF90FAD441}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{BF3CED68-19C6-4815-8790-67E6373D7828}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NewsModule.Domain", "src\NewsModule.Domain\NewsModule.Domain.csproj", "{83F15004-68BD-42F8-8EC2-3F39DF765178}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NewsModule.Application", "src\NewsModule.Application\NewsModule.Application.csproj", "{0AE38079-C21B-4499-AF38-8D5EF776E512}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NewsModule.Infrastructure", "src\NewsModule.Infrastructure\NewsModule.Infrastructure.csproj", "{3CBD1DBA-87FC-4302-B930-08C8DA79EBB4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NewsModule.Web", "src\NewsModule.Web\NewsModule.Web.csproj", "{EF61CEFB-C596-4264-8B40-7E83A205423B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NewsModule.Tests", "tests\NewsModule.Tests\NewsModule.Tests.csproj", "{C5634AE5-3E69-488C-A26C-E13ADF33F61F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NewsModule.E2E", "tests\NewsModule.E2E\NewsModule.E2E.csproj", "{80353EBC-C8BA-424C-B91C-7B1315D41BFE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{83F15004-68BD-42F8-8EC2-3F39DF765178}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{83F15004-68BD-42F8-8EC2-3F39DF765178}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{83F15004-68BD-42F8-8EC2-3F39DF765178}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{83F15004-68BD-42F8-8EC2-3F39DF765178}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0AE38079-C21B-4499-AF38-8D5EF776E512}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0AE38079-C21B-4499-AF38-8D5EF776E512}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0AE38079-C21B-4499-AF38-8D5EF776E512}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0AE38079-C21B-4499-AF38-8D5EF776E512}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3CBD1DBA-87FC-4302-B930-08C8DA79EBB4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3CBD1DBA-87FC-4302-B930-08C8DA79EBB4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3CBD1DBA-87FC-4302-B930-08C8DA79EBB4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3CBD1DBA-87FC-4302-B930-08C8DA79EBB4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EF61CEFB-C596-4264-8B40-7E83A205423B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EF61CEFB-C596-4264-8B40-7E83A205423B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EF61CEFB-C596-4264-8B40-7E83A205423B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EF61CEFB-C596-4264-8B40-7E83A205423B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C5634AE5-3E69-488C-A26C-E13ADF33F61F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C5634AE5-3E69-488C-A26C-E13ADF33F61F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C5634AE5-3E69-488C-A26C-E13ADF33F61F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C5634AE5-3E69-488C-A26C-E13ADF33F61F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{80353EBC-C8BA-424C-B91C-7B1315D41BFE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{80353EBC-C8BA-424C-B91C-7B1315D41BFE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{80353EBC-C8BA-424C-B91C-7B1315D41BFE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{80353EBC-C8BA-424C-B91C-7B1315D41BFE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{83F15004-68BD-42F8-8EC2-3F39DF765178} = {ECFF6457-EA86-4CAF-AAB7-3AEF90FAD441}
+		{0AE38079-C21B-4499-AF38-8D5EF776E512} = {ECFF6457-EA86-4CAF-AAB7-3AEF90FAD441}
+		{3CBD1DBA-87FC-4302-B930-08C8DA79EBB4} = {ECFF6457-EA86-4CAF-AAB7-3AEF90FAD441}
+		{EF61CEFB-C596-4264-8B40-7E83A205423B} = {ECFF6457-EA86-4CAF-AAB7-3AEF90FAD441}
+		{C5634AE5-3E69-488C-A26C-E13ADF33F61F} = {BF3CED68-19C6-4815-8790-67E6373D7828}
+		{80353EBC-C8BA-424C-B91C-7B1315D41BFE} = {BF3CED68-19C6-4815-8790-67E6373D7828}
+	EndGlobalSection
+EndGlobal

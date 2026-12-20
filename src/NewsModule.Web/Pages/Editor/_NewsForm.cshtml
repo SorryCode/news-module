@@ -1,0 +1,60 @@
+@model NewsFormViewModel
+
+<form method="post" enctype="multipart/form-data" novalidate>
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Input.Title" class="form-label"></label>
+        <input asp-for="Input.Title" class="form-control" maxlength="200" />
+        <span asp-validation-for="Input.Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.Summary" class="form-label"></label>
+        <textarea asp-for="Input.Summary" class="form-control" rows="3" maxlength="500"></textarea>
+        <span asp-validation-for="Input.Summary" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.Content" class="form-label"></label>
+        <textarea asp-for="Input.Content" class="form-control rich-text" rows="12"></textarea>
+        <span asp-validation-for="Input.Content" class="text-danger"></span>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-12 col-md-4">
+            <label asp-for="Input.CategoryId" class="form-label"></label>
+            <select asp-for="Input.CategoryId" class="form-select" asp-items="new SelectList(Model.Categories, nameof(CategoryDto.Id), nameof(CategoryDto.Name))">
+                <option value="0">— оберіть категорію —</option>
+            </select>
+            <span asp-validation-for="Input.CategoryId" class="text-danger"></span>
+        </div>
+        <div class="col-12 col-md-4">
+            <label asp-for="Input.Status" class="form-label"></label>
+            <select asp-for="Input.Status" class="form-select" asp-items="Html.GetEnumSelectList<NewsStatus>()"></select>
+            <span asp-validation-for="Input.Status" class="text-danger"></span>
+        </div>
+        <div class="col-12 col-md-4">
+            <label asp-for="Input.PublishAt" class="form-label"></label>
+            <input asp-for="Input.PublishAt" class="form-control" type="datetime-local" />
+            <div class="form-text">Для опублікованої новини: порожньо — одразу; майбутня дата — відкладена публікація.</div>
+            <span asp-validation-for="Input.PublishAt" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="mb-4">
+        <label for="Cover" class="form-label">Зображення-обкладинка (JPG, PNG, WebP, до 5 МБ)</label>
+        @if (!string.IsNullOrEmpty(Model.Input.CoverImageFile))
+        {
+            <div class="mb-2">
+                <img src="@WebHelpers.CoverUrl(Model.Input.CoverImageFile)" alt="Поточна обкладинка" class="img-thumbnail cover-thumb" />
+                <div class="form-text">Щоб замінити обкладинку, оберіть новий файл.</div>
+            </div>
+        }
+        <input type="file" id="Cover" name="Cover" class="form-control" accept="image/jpeg,image/png,image/webp" />
+        @Html.ValidationMessage("Cover", new { @class = "text-danger" })
+    </div>
+
+    <button type="submit" class="btn btn-primary">@Model.SubmitText</button>
+    <a asp-page="./Index" class="btn btn-outline-secondary">Скасувати</a>
+</form>

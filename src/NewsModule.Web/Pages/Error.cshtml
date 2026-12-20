@@ -1,0 +1,9 @@
+@page "/Error"
+@model ErrorModel
+@{
+    ViewData["Title"] = "Помилка";
+}
+
+<h1 class="h3">@Model.Heading</h1>
+<p>@Model.Text</p>
+<a asp-page="/Index" class="btn btn-primary">На головну</a>

@@ -1,0 +1,134 @@
+@page
+@model NewsModule.Web.Pages.Editor.IndexModel
+@{
+    ViewData["Title"] = Model.Trash ? "Кошик" : "Керування новинами";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">@(Model.Trash ? "Кошик (видалені новини)" : "Керування новинами")</h1>
+    <div class="d-flex gap-2">
+        @if (Model.Trash)
+        {
+            <a class="btn btn-outline-secondary" asp-page="./Index">До списку новин</a>
+        }
+        else
+        {
+            <a class="btn btn-outline-secondary" asp-page="./Index" asp-route-trash="true">Кошик</a>
+            <a class="btn btn-primary" asp-page="./Create">Додати новину</a>
+        }
+    </div>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    @if (Model.Trash)
+    {
+        <input type="hidden" name="trash" value="true" />
+    }
+    <div class="col-12 col-md-4">
+        <input type="search" name="q" value="@Model.Q" class="form-control" placeholder="Пошук за заголовком" maxlength="100" />
+    </div>
+    @if (!Model.Trash)
+    {
+        <div class="col-6 col-md-3">
+            <select name="status" class="form-select" aria-label="Статус">
+                <option value="">Усі статуси</option>
+                @foreach (var s in Enum.GetValues<NewsStatus>())
+                {
+                    <option value="@s" selected="@(Model.Status == s)">@WebHelpers.StatusLabel(s)</option>
+                }
+            </select>
+        </div>
+    }
+    <div class="col-6 col-md-3">
+        <select name="category" class="form-select" aria-label="Категорія">
+            <option value="">Усі категорії</option>
+            @foreach (var c in Model.Categories)
+            {
+                <option value="@c.Id" selected="@(Model.Category == c.Id)">@c.Name</option>
+            }
+        </select>
+    </div>
+    <div class="col-12 col-md-2 d-grid">
+        <button type="submit" class="btn btn-outline-primary">Фільтрувати</button>
+    </div>
+</form>
+
+@if (Model.Result.Items.Count == 0)
+{
+    <div class="alert alert-info">Нічого не знайдено.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Заголовок</th>
+                    <th>Категорія</th>
+                    <th>Статус</th>
+                    <th>Публікація</th>
+                    <th>Остання зміна</th>
+                    <th class="text-end">Дії</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var n in Model.Result.Items)
+                {
+                    <tr>
+                        <td>
+                            <a asp-page="/Publications/Details" asp-route-slug="@n.Slug">@n.Title</a>
+                            <div class="small text-muted">Переглядів: @n.ViewCount</div>
+                        </td>
+                        <td>@n.CategoryName</td>
+                        <td>
+                            <span class="badge @WebHelpers.StatusBadge(n.Status)">@WebHelpers.StatusLabel(n.Status)</span>
+                            @if (n.IsScheduled)
+                            {
+                                <span class="badge text-bg-warning">Заплановано</span>
+                            }
+                        </td>
+                        <td>@WebHelpers.FormatDate(n.PublishedAtUtc, Clock, true)</td>
+                        <td>
+                            @WebHelpers.FormatDate(n.UpdatedAtUtc ?? n.CreatedAtUtc, Clock, true)
+                            @if (!string.IsNullOrEmpty(n.UpdatedByName))
+                            {
+                                <div class="small text-muted">@n.UpdatedByName</div>
+                            }
+                        </td>
+                        <td class="text-end text-nowrap">
+                            @if (Model.Trash)
+                            {
+                                <form method="post" asp-page-handler="Restore" asp-all-route-data="Model.RouteFor(n.Id)" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-success">Відновити</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <a class="btn btn-sm btn-outline-primary" asp-page="./Edit" asp-route-id="@n.Id">Редагувати</a>
+                                @if (n.Status != NewsStatus.Published)
+                                {
+                                    <form method="post" asp-page-handler="SetStatus" asp-all-route-data="Model.RouteFor(n.Id, NewsStatus.Published)" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-outline-success">Опублікувати</button>
+                                    </form>
+                                }
+                                @if (n.Status != NewsStatus.Archived)
+                                {
+                                    <form method="post" asp-page-handler="SetStatus" asp-all-route-data="Model.RouteFor(n.Id, NewsStatus.Archived)" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary">В архів</button>
+                                    </form>
+                                }
+                                <form method="post" asp-page-handler="Delete" asp-all-route-data="Model.RouteFor(n.Id)" class="d-inline"
+                                      data-confirm="Видалити новину «@n.Title»? Її можна буде відновити з кошика.">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Видалити</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    var pager = new PagerViewModel("/Editor/Index", Model.Result.Page, Model.Result.TotalPages, Model.Q, Model.Category, Model.Status, Model.Trash);
+    <partial name="_Pager" model="pager" />
+}

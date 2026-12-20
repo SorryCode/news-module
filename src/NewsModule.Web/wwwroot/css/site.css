@@ -1,0 +1,29 @@
+.news-cover {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background-color: #e9ecef;
+}
+
+.news-cover-placeholder {
+  background: linear-gradient(135deg, #dee2e6, #f8f9fa);
+}
+
+.news-article {
+  max-width: 820px;
+}
+
+.news-content img {
+  max-width: 100%;
+  height: auto;
+}
+
+.cover-thumb {
+  max-height: 120px;
+}
+
+@media (max-width: 575.98px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+}

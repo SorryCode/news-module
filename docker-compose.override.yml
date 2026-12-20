@@ -1,0 +1,34 @@
+# Конфігурація для розробки. Docker Compose підключає цей файл автоматично:
+#   docker compose up -d --build
+# Збирає образ локально, відкриває застосунок на http://localhost:8080 і вимикає Nginx.
+# Змінні середовища — ті самі, що й в експлуатації (файл .env).
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: news-module:dev
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+    ports:
+      - "8080:8080"
+
+  db:
+    ports:
+      - "127.0.0.1:5432:5432" # для pgAdmin
+
+  nginx:
+    profiles: ["prod-only"] # у розробці Nginx не запускається
+
+  prometheus:
+    ports:
+      - "127.0.0.1:9090:9090"
+
+  grafana:
+    environment:
+      GF_SERVER_ROOT_URL: http://localhost:3000/
+      GF_SERVER_SERVE_FROM_SUB_PATH: "false"
+    ports:
+      - "127.0.0.1:3000:3000"

@@ -1,0 +1,104 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-test:
+    name: Format, build, unit tests, dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore NewsModule.sln
+
+      - name: Check code formatting
+        run: dotnet format whitespace NewsModule.sln --verify-no-changes --no-restore
+
+      - name: Build
+        run: dotnet build NewsModule.sln -c Release --no-restore
+
+      - name: Unit tests
+        run: dotnet test tests/NewsModule.Tests -c Release --no-build --logger "trx;LogFileName=unit.trx"
+
+      - name: Vulnerable dependencies
+        run: |
+          dotnet list NewsModule.sln package --vulnerable --include-transitive 2>&1 | tee vulnerable.txt
+          if grep -q "has the following vulnerable packages" vulnerable.txt; then
+            echo "::error::Знайдено вразливі залежності"
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-test-results
+          path: "**/TestResults/*.trx"
+
+  e2e:
+    name: End-to-end (Playwright)
+    needs: build-test
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: newsmodule
+          POSTGRES_USER: news
+          POSTGRES_PASSWORD: ci-password-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U news -d newsmodule"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      E2E_EDITOR_EMAIL: editor@ci.local
+      E2E_EDITOR_PASSWORD: CiEditor-12345
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build
+        run: |
+          dotnet build src/NewsModule.Web -c Release -o ${{ runner.temp }}/app
+          dotnet build tests/NewsModule.E2E -c Release
+
+      - name: Start application
+        env:
+          ASPNETCORE_URLS: http://localhost:8080
+          ConnectionStrings__Default: Host=localhost;Port=5432;Database=newsmodule;Username=news;Password=ci-password-only
+          Storage__UploadsPath: ${{ runner.temp }}/uploads
+          DataProtection__KeysPath: ${{ runner.temp }}/keys
+          SEED_EDITOR_EMAIL: editor@ci.local
+          SEED_EDITOR_PASSWORD: CiEditor-12345
+          SEED_ADMIN_EMAIL: admin@ci.local
+          SEED_ADMIN_PASSWORD: CiAdmin-12345
+          SEED_DEMO_DATA: "true"
+        run: |
+          cd ${{ runner.temp }}/app
+          nohup dotnet NewsModule.Web.dll > app.log 2>&1 &
+          curl --retry 40 --retry-delay 2 --retry-connrefused -fsS http://localhost:8080/health
+
+      - name: Install Playwright browsers
+        run: pwsh tests/NewsModule.E2E/bin/Release/net8.0/playwright.ps1 install --with-deps chromium
+
+      - name: Run E2E tests
+        env:
+          BASE_URL: http://localhost:8080
+        run: dotnet test tests/NewsModule.E2E -c Release --no-build
+
+      - name: Application log
+        if: failure()
+        run: cat ${{ runner.temp }}/app/app.log

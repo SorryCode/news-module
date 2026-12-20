@@ -1,0 +1,65 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Новини";
+}
+
+<h1 class="h3 mb-3">Новини</h1>
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-12 col-md-5">
+        <input type="search" name="q" value="@Model.Q" class="form-control" placeholder="Пошук за заголовком" maxlength="100" />
+    </div>
+    <div class="col-8 col-md-4">
+        <select name="category" class="form-select" aria-label="Категорія">
+            <option value="">Усі категорії</option>
+            @foreach (var c in Model.Categories)
+            {
+                <option value="@c.Id" selected="@(Model.Category == c.Id)">@c.Name</option>
+            }
+        </select>
+    </div>
+    <div class="col-4 col-md-3 d-grid">
+        <button type="submit" class="btn btn-primary">Знайти</button>
+    </div>
+</form>
+
+@if (Model.Result.Items.Count == 0)
+{
+    <div class="alert alert-info">Новин не знайдено.</div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var n in Model.Result.Items)
+        {
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    @if (!string.IsNullOrEmpty(n.CoverImageFile))
+                    {
+                        <img class="card-img-top news-cover" src="@WebHelpers.CoverUrl(n.CoverImageFile)" alt="" loading="lazy" />
+                    }
+                    else
+                    {
+                        <div class="news-cover news-cover-placeholder" aria-hidden="true"></div>
+                    }
+                    <div class="card-body d-flex flex-column">
+                        <div class="small text-muted mb-2">
+                            <span class="badge text-bg-secondary">@n.CategoryName</span>
+                            <span class="ms-1">@WebHelpers.FormatDate(n.PublishedAtUtc, Clock)</span>
+                        </div>
+                        <h2 class="h5 card-title">
+                            <a class="stretched-link text-decoration-none" asp-page="/Publications/Details" asp-route-slug="@n.Slug">@n.Title</a>
+                        </h2>
+                        <p class="card-text">@n.Summary</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    var pager = new PagerViewModel("/Index", Model.Result.Page, Model.Result.TotalPages, Model.Q, Model.Category, null, false);
+    <div class="mt-4">
+        <partial name="_Pager" model="pager" />
+    </div>
+}

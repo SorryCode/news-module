@@ -1,0 +1,37 @@
+groups:
+  - name: news-module
+    rules:
+      # Правило з ТУ: частка відповідей 5xx понад 5 % протягом 5 хвилин.
+      - alert: HighServerErrorRate
+        expr: |
+          (
+            sum(rate(http_requests_received_total{job="news-app", code=~"5.."}[5m]))
+            /
+            sum(rate(http_requests_received_total{job="news-app"}[5m]))
+          ) > 0.05
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Частка помилок 5xx перевищила 5 %"
+          description: "Понад 5 % HTTP-запитів до News-модуля завершуються помилкою 5xx протягом 5 хвилин."
+
+      - alert: ServiceDown
+        expr: up{job="news-app"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "News-модуль недоступний"
+          description: "Prometheus не може зібрати метрики із застосунку понад 1 хвилину."
+
+      - alert: SlowResponses
+        expr: |
+          histogram_quantile(0.95,
+            sum(rate(http_request_duration_seconds_bucket{job="news-app"}[5m])) by (le)) > 1
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Повільні відповіді"
+          description: "95-й перцентиль часу відповіді перевищує 1 секунду понад 10 хвилин."

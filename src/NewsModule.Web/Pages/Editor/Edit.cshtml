@@ -1,0 +1,14 @@
+@page "{id:int}"
+@model NewsModule.Web.Pages.Editor.EditModel
+@{
+    ViewData["Title"] = "Редагування новини";
+    var form = new NewsFormViewModel { Input = Model.Input, Categories = Model.Categories, SubmitText = "Зберегти зміни" };
+}
+
+<h1 class="h3 mb-3">Редагування новини</h1>
+<partial name="_NewsForm" model="form" />
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/tinymce@7/tinymce.min.js" referrerpolicy="origin"></script>
+    <script src="~/js/editor.js" asp-append-version="true"></script>
+}

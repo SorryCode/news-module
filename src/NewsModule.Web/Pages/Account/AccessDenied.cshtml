@@ -1,0 +1,9 @@
+@page
+@model AccessDeniedModel
+@{
+    ViewData["Title"] = "Доступ заборонено";
+}
+
+<h1 class="h3">Доступ заборонено</h1>
+<p>У вашого облікового запису немає прав для цієї дії. Керувати новинами можуть лише користувачі з роллю «Editor» або «Admin».</p>
+<a asp-page="/Index" class="btn btn-primary">На головну</a>

@@ -1,0 +1,14 @@
+@page
+@model NewsModule.Web.Pages.Editor.CreateModel
+@{
+    ViewData["Title"] = "Нова новина";
+    var form = new NewsFormViewModel { Input = Model.Input, Categories = Model.Categories, SubmitText = "Створити" };
+}
+
+<h1 class="h3 mb-3">Нова новина</h1>
+<partial name="_NewsForm" model="form" />
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/tinymce@7/tinymce.min.js" referrerpolicy="origin"></script>
+    <script src="~/js/editor.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,33 @@
+@page "/news/{slug}"
+@model DetailsModel
+@{
+    ViewData["Title"] = Model.Item!.Title;
+    var n = Model.Item!;
+}
+
+<article class="news-article mx-auto">
+    <p><a asp-page="/Index" class="text-decoration-none">&larr; До стрічки новин</a></p>
+
+    @if (n.IsHiddenFromPublic)
+    {
+        <div class="alert alert-warning">
+            Режим перегляду для редактора: ця новина ще не видима відвідувачам (статус «@WebHelpers.StatusLabel(n.Status)»@(n.PublishedAtUtc.HasValue ? ", дата публікації " + WebHelpers.FormatDate(n.PublishedAtUtc, Clock, true) : "")).
+        </div>
+    }
+
+    <h1 class="h2">@n.Title</h1>
+    <p class="text-muted small">
+        <span class="badge text-bg-secondary">@n.CategoryName</span>
+        <span class="ms-1">@WebHelpers.FormatDate(n.PublishedAtUtc, Clock, true)</span>
+        <span class="ms-2">Переглядів: @n.ViewCount</span>
+    </p>
+
+    @if (!string.IsNullOrEmpty(n.CoverImageFile))
+    {
+        <img class="img-fluid rounded mb-3" src="@WebHelpers.CoverUrl(n.CoverImageFile)" alt="" />
+    }
+
+    <p class="lead">@n.Summary</p>
+
+    <div class="news-content">@Html.Raw(n.Content)</div>
+</article>

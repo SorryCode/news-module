@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+.env
+.deploy/
+TestResults/
+uploads/
+keys/
+*.jtl
+tests/jmeter/report/
